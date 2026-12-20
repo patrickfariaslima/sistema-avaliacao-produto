@@ -7,6 +7,7 @@ export type Product = {
   description: string | null;
   imageUrl: string;
   externalLink: string;
+  price: number | null;
   createdAt: string;
 };
 
@@ -16,11 +17,12 @@ export type ProductRow = {
   description: string | null;
   image_url: string;
   external_link: string;
+  price: number | null;
   created_at: string;
 };
 
 export const PRODUCT_COLUMNS =
-  "id, name, description, image_url, external_link, created_at";
+  "id, name, description, image_url, external_link, price, created_at";
 
 export function toProduct(row: ProductRow): Product {
   return {
@@ -29,6 +31,7 @@ export function toProduct(row: ProductRow): Product {
     description: row.description,
     imageUrl: row.image_url,
     externalLink: row.external_link,
+    price: row.price,
     createdAt: row.created_at,
   };
 }

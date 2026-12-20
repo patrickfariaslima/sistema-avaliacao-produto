@@ -1,5 +1,7 @@
 import { CheckIcon } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = { title: "Conta criada" };
 
@@ -13,6 +15,9 @@ export default function SignUpSuccessPage() {
         Conta criada com sucesso
       </h1>
       <p className="mt-2 text-muted-foreground">Seu cadastro foi concluído.</p>
+      <Button asChild className="mt-8 h-12 w-full rounded-xl text-base">
+        <Link href="/auth/sign-in">Entrar</Link>
+      </Button>
     </>
   );
 }

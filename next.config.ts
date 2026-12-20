@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // O Mastra é carregado do node_modules em vez de entrar no bundle.
+  serverExternalPackages: ["@mastra/*"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
