@@ -1,8 +1,14 @@
 import type { NextConfig } from "next";
 
+// Só o host público do Supabase e o bucket das imagens; nenhuma chave.
+const supabaseUrl = process.env.SUPABASE_URL;
+const productImages = supabaseUrl
+  ? [new URL("/storage/v1/object/public/product-images/**", supabaseUrl)]
+  : [];
+
 const nextConfig: NextConfig = {
-  async redirects() {
-    return [{ source: "/", destination: "/auth/sign-up", permanent: false }];
+  images: {
+    remotePatterns: productImages,
   },
   async headers() {
     return [
